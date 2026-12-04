@@ -56,6 +56,35 @@
     <p class="muted">Traffic is split proportionally to weights among active offers.</p>
   </div>
 
+  <div class="card rows-editor">
+    <h2>Landers &amp; rotation weights</h2>
+    <% if (landerList.length === 0) { %><p class="muted">No landers yet. <a href="/landers/new">Create one</a>.</p><% } %>
+    <div class="rows">
+      <% for (const l of (item.landers && item.landers.length ? item.landers : [])) { %>
+        <div class="row-item">
+          <select name="landerId">
+            <option value="">— select lander —</option>
+            <% for (const ld of landerList) { %><option value="<%= ld.id %>" <%= l.landerId === ld.id ? 'selected' : '' %>><%= ld.name %></option><% } %>
+          </select>
+          <input type="number" name="landerWeight" min="0" max="1000" value="<%= l.weight %>" title="Weight">
+          <button type="button" class="btn btn-sm js-remove-row">Remove</button>
+        </div>
+      <% } %>
+    </div>
+    <template>
+      <div class="row-item">
+        <select name="landerId">
+          <option value="">— select lander —</option>
+          <% for (const ld of landerList) { %><option value="<%= ld.id %>"><%= ld.name %></option><% } %>
+        </select>
+        <input type="number" name="landerWeight" min="0" max="1000" value="100" title="Weight">
+        <button type="button" class="btn btn-sm js-remove-row">Remove</button>
+      </div>
+    </template>
+    <button type="button" class="btn btn-sm js-add-row">+ Add lander</button>
+    <p class="muted">If configured, traffic routes to a lander before advancing to an offer.</p>
+  </div>
+
   <button class="btn btn-primary"><%= isNew ? 'Create campaign' : 'Save changes' %></button>
 </form>
 <% if (!isNew) { %>

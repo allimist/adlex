@@ -15,6 +15,7 @@ import { usersRouter } from './routes/users.js';
 import { reportsRouter } from './routes/reports.js';
 import { campaignsRouter } from './routes/campaigns.js';
 import { offersRouter } from './routes/offers.js';
+import { landersRouter } from './routes/landers.js';
 import { sourcesRouter } from './routes/sources.js';
 import { triggersRouter, postbackLogsRouter } from './routes/triggers.js';
 import { clicklogRouter } from './routes/clicklog.js';
@@ -31,6 +32,7 @@ export const NAV = [
   ['/reports', 'Reports'],
   ['/campaigns', 'Campaigns'],
   ['/offers', 'Offers'],
+  ['/landers', 'Landers'],
   ['/sources', 'Traffic sources'],
   ['/sites', 'Sites'],
   ['/conversions', 'Conversions'],
@@ -85,6 +87,7 @@ export function createApp() {
   app.use('/reports', reportsRouter);
   app.use('/campaigns', campaignsRouter);
   app.use('/offers', offersRouter);
+  app.use('/landers', landersRouter);
   app.use('/sources', sourcesRouter);
   app.use('/triggers', triggersRouter);
   app.use('/postback-logs', postbackLogsRouter);

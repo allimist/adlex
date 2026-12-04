@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<h1><%= isNew ? 'New' : 'Edit' %> lander</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="post" action="<%= isNew ? '/landers' : '/landers/' + item.id %>">
+<label>Name <input name="name" value="<%= item.name || '' %>"></label><br>
+<label>URL <input name="url" value="<%= item.url || '' %>"></label><br>
+<label>Weight <input name="weight" type="number" value="<%= item.weight || 100 %>"></label><br>
+<label>Status <select name="status"><% statuses.forEach(s=>{ %><option value="<%= s %>" <%= (item.status===s)?'selected':'' %>><%= s %></option><% }) %></select></label><br>
+<label><input type="checkbox" name="appendTracking" <%= item.appendTracking?'checked':'' %>> Append tracking</label><br>
+<label>Tracking param <input name="trackingParam" value="<%= item.trackingParam || 'se' %>"></label><br>
+<button>Save</button>
+</form>
+<%- include('../partials/foot') %>

@@ -1,0 +1,19 @@
+<%- include('../partials/head') %>
+<h1>Landers</h1>
+<p><a href="/landers/new">New lander</a></p>
+<table>
+<thead><tr><th>Name</th><th>URL</th><th>Weight</th><th>Status</th><th></th></tr></thead>
+<tbody>
+<% rows.forEach(r => { %>
+<tr>
+<td><%= r.name %></td>
+<td><%= r.url %></td>
+<td><%= r.weight %></td>
+<td><%= r.status %></td>
+<td><a href="/landers/<%= r.id %>/edit">Edit</a>
+<form method="post" action="/landers/<%= r.id %>/delete" style="display:inline"><button>Delete</button></form></td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<%- include('../partials/foot') %>

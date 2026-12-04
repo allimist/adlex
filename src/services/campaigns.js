@@ -48,7 +48,12 @@ export async function getBundleByKey(key) {
     const offer = toObj(await db.collection('offers').doc(entry.offerId).get());
     if (offer) offers.push({ ...offer, weight: Number(entry.weight) || 0 });
   }
-  return bundles.set(key, { campaign, source, offers });
+  const landers = [];
+  for (const entry of campaign.landers || []) {
+    const lander = toObj(await db.collection('landers').doc(entry.landerId).get());
+    if (lander) landers.push({ ...lander, weight: Number(entry.weight) || 0 });
+  }
+  return bundles.set(key, { campaign, source, offers, landers });
 }
 
 /** Parse repeated offerId/weight form fields into [{offerId, weight}]. */
@@ -66,11 +71,27 @@ export function offersFromBody(body) {
   return out;
 }
 
+/** Parse repeated landerId/weight form fields into [{landerId, weight}]. */
+export function landersFromBody(body) {
+  const ids = [].concat(body.landerId || []);
+  const weights = [].concat(body.landerWeight || []);
+  const out = [];
+  const seen = new Set();
+  ids.forEach((landerId, i) => {
+    if (!landerId || seen.has(landerId)) return;
+    seen.add(landerId);
+    const w = Math.max(0, Math.min(1000, Math.round(Number(weights[i]) || 0)));
+    out.push({ landerId, weight: w });
+  });
+  return out;
+}
+
 function fromBody(body) {
   return {
     name: String(body.name || '').trim(),
     sourceId: String(body.sourceId || ''),
     offers: offersFromBody(body),
+    landers: landersFromBody(body),
     costPerClick: Math.max(0, Number(body.costPerClick) || 0),
     fallbackUrl: String(body.fallbackUrl || '').trim(),
     status: body.status || 'active',
@@ -86,6 +107,9 @@ async function validate(data) {
   if (data.offers.length === 0) throw new HttpError(400, 'Add at least one offer');
   for (const o of data.offers) {
     if (!(await getDb().collection('offers').doc(o.offerId).get()).exists) throw new HttpError(400, 'Unknown offer selected');
+  }
+  for (const l of data.landers) {
+    if (!(await getDb().collection('landers').doc(l.landerId).get()).exists) throw new HttpError(400, 'Unknown lander selected');
   }
   if (data.fallbackUrl && !/^https?:\/\/.+/i.test(data.fallbackUrl)) throw new HttpError(400, 'Fallback URL must be http(s)');
   if (!STATUSES.includes(data.status)) throw new HttpError(400, 'Invalid status');

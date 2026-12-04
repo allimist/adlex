@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as campaigns from '../services/campaigns.js';
 import * as sources from '../services/sources.js';
 import * as offers from '../services/offers.js';
+import * as landers from '../services/landers.js';
 import * as postbacks from '../services/postbacks.js';
 import * as reports from '../services/reports.js';
 import { parseRange } from '../lib/time.js';
@@ -15,6 +16,7 @@ async function formData(item, extra = {}) {
     item,
     sourceList: await sources.list({ includeArchived: false }),
     offerList: await offers.list({ includeArchived: false }),
+    landerList: await landers.list({ includeArchived: false }),
     statuses: campaigns.STATUSES,
     macroList: MACRO_LIST,
     ...extra,
@@ -31,7 +33,7 @@ campaignsRouter.get('/', async (req, res) => {
 });
 
 campaignsRouter.get('/new', async (req, res) => {
-  const item = { name: '', sourceId: req.query.sourceId || '', offers: [{ offerId: '', weight: 100 }], costPerClick: 0, fallbackUrl: '', status: 'active', postbackToken: '' };
+  const item = { name: '', sourceId: req.query.sourceId || '', offers: [{ offerId: '', weight: 100 }], landers: [], costPerClick: 0, fallbackUrl: '', status: 'active', postbackToken: '' };
   res.render('campaigns/form', { title: 'New campaign', isNew: true, ...(await formData(item)) });
 });
 
@@ -42,7 +44,7 @@ campaignsRouter.post('/', async (req, res) => {
     res.redirect(`/campaigns/${c.id}`);
   } catch (err) {
     if (!(err instanceof HttpError)) throw err;
-    const item = { ...req.body, offers: campaigns.offersFromBody(req.body), postbackToken: req.body.requireToken ? 'x' : '' };
+    const item = { ...req.body, offers: campaigns.offersFromBody(req.body), landers: campaigns.landersFromBody(req.body), postbackToken: req.body.requireToken ? 'x' : '' };
     res.status(err.status).render('campaigns/form', { title: 'New campaign', isNew: true, error: err.message, ...(await formData(item)) });
   }
 });
@@ -83,7 +85,7 @@ campaignsRouter.post('/:id', async (req, res) => {
   } catch (err) {
     if (!(err instanceof HttpError)) throw err;
     const existing = await campaigns.getById(req.params.id);
-    const item = { ...existing, ...req.body, offers: campaigns.offersFromBody(req.body), postbackToken: req.body.requireToken ? existing.postbackToken || 'x' : '' };
+    const item = { ...existing, ...req.body, offers: campaigns.offersFromBody(req.body), landers: campaigns.landersFromBody(req.body), postbackToken: req.body.requireToken ? existing.postbackToken || 'x' : '' };
     res.status(err.status).render('campaigns/form', { title: 'Edit campaign', isNew: false, error: err.message, ...(await formData(item)) });
   }
 });
