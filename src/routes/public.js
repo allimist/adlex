@@ -5,10 +5,17 @@ import { handleSession, handleLegacyEvent, handleBrandConversion, preflight } fr
 import { BRANDCLICK_STATUS } from '../services/conversions.js';
 import { serveExportByToken } from '../services/exports.js';
 import { serveLegacyUpload, serveLegacyDump } from '../services/legacy.js';
+import { config } from '../config.js';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
 export const publicRouter = Router();
 
-publicRouter.get('/health', (req, res) => res.type('text').send('ok'));
+publicRouter.get('/', (req, res) => res.render('landing', { title: 'AdLex', baseUrl: config.baseUrl }));
+publicRouter.get('/install.sh', (req, res) => {
+  const script = readFileSync(path.resolve(process.cwd(), 'install.sh'), 'utf8');
+  res.type('text/plain').send(script);
+});
 publicRouter.get('/favicon.ico', (req, res) => res.redirect(301, '/favicon.svg'));
 
 publicRouter.get('/click/:campaignKey', handleClick);
