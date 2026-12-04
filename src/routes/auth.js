@@ -1,6 +1,10 @@
 import { Router } from 'express';
 import * as users from '../services/users.js';
 import { flash } from '../lib/http.js';
+import { rateLimiter } from '../lib/rateLimit.js';
+
+// Brute-force protection: 20 login attempts per IP per minute.
+const loginLimiter = rateLimiter({ windowMs: 60 * 1000, max: 20 });
 
 export const authRouter = Router();
 
@@ -9,7 +13,7 @@ authRouter.get('/login', (req, res) => {
   res.render('auth/login', { title: 'Log in', error: null, email: '' });
 });
 
-authRouter.post('/login', async (req, res) => {
+authRouter.post('/login', loginLimiter, async (req, res) => {
   const { email, password } = req.body;
   const user = await users.verifyLogin(email, password);
   if (!user) {

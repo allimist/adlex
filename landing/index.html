@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="adtrakr — Self-hosted affiliate tracking. Campaigns, offers, postbacks, triggers and reports in one small Node.js app. Install in one command.">
+<meta name="theme-color" content="#1e293b">
+<title>adtrakr · Self-hosted affiliate tracking</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/landing/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">adtrakr<span style="opacity:.6">·self-hosted</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#install" class="btn btn-primary">Install</a>
+      <a href="https://github.com/ActiveDigitalTechnology/adtrakr" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="kicker">Self-hosted affiliate tracking</span>
+      <h1>adtrakr</h1>
+      <p class="lead">A lightweight, Binom-style affiliate tracker you run yourself. Campaigns, offers, postbacks, triggers, clicklog and reports — your data stays on your server.</p>
+      <div class="hero-install">
+        <pre class="code-snippet" id="installCmd">curl -fsSL https://raw.githubusercontent.com/ActiveDigitalTechnology/adtrakr/main/install.sh | bash</pre>
+        <button class="btn btn-primary copy-btn" data-target="#installCmd">Copy command</button>
+      </div>
+      <p class="note">Requires Node.js 22+. Nothing else to install. Runs on any VPS, bare metal, or Docker-capable host.</p>
+      <div class="badges">
+        <span class="badge">Node.js ≥ 22</span>
+        <span class="badge">Express 5</span>
+        <span class="badge">EJS views</span>
+        <span class="badge">No build step</span>
+        <span class="badge">39 tests</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tracking flow illustration">
+        <rect width="640" height="360" rx="16" fill="#0f172a"/>
+        <path d="M120 260 L120 100 L260 100 L260 260 Z" fill="#1e293b" stroke="#334155"/>
+        <path d="M300 300 L300 60 L520 60 L520 300 Z" fill="#1e293b" stroke="#334155"/>
+        <circle cx="190" cy="180" r="14" fill="#2563eb"/>
+        <circle cx="410" cy="180" r="14" fill="#16a34a"/>
+        <path d="M204 170 Q260 180 320 170" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M320 170 Q380 180 396 170" stroke="#334155" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+        <text x="145" y="80" fill="#94a3b8" font-size="13" font-family="system-ui,sans-serif">traffic source</text>
+        <text x="330" y="45" fill="#94a3b8" font-size="13" font-family="system-ui,sans-serif">your server · adtrakr</text>
+        <text x="155" y="280" fill="#94a3b8" font-size="13" font-family="system-ui,sans-serif">visitor → click → offer</text>
+        <text x="340" y="315" fill="#94a3b8" font-size="13" font-family="system-ui,sans-serif">postback → conversion → report</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Features</h2>
+      <p class="muted">Everything you need to run affiliate campaigns yourself.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🎯</span>
+        <h3>Campaigns</h3>
+        <p>Weighted offer rotation, fallback URL, pause/archive, per-campaign postback token, one-click campaign URL with your source's macros filled in.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🔁</span>
+        <h3>Conversions</h3>
+        <p>Incoming postbacks with txid de-duplication, lead → sale upserts, early postbacks queued until the click is stored. brandclick counted apart from sales.</p>
+      </div>
+      <div class="card">
+        <span class="icon">📣</span>
+        <h3>Triggers</h3>
+        <p>Outgoing postbacks to your traffic source or any URL. GET/POST, status filters, retries with backoff, full request/response log with Test and Retry buttons.</p>
+      </div>
+      <div class="card">
+        <span class="icon">📊</span>
+        <h3>Reports &amp; Clicklog</h3>
+        <p>Clicks, uniques, conversions, CR, revenue, cost, profit, ROI, EPC, CPC by campaign, offer or source. Every click logged with IP, UA, country, click id.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🌐</span>
+        <h3>Website tracking</h3>
+        <p>/se/ sessions, brand-click conversions, landing-page redirects, copy-paste integration scripts. Replaces db.bestoffers.biz-compatible endpoints.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🔐</span>
+        <h3>Users &amp; security</h3>
+        <p>Admin and read-only roles, session login, CSRF protection, login rate limiting, secure cookies, first admin seeded from env.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="steps">
+  <div class="container">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p class="muted">From one command to your first conversion report.</p>
+    </div>
+    <ol class="step-list">
+      <li>
+        <strong>Install.</strong> Run the one-line command, then <code>cd adtrakr</code>, set <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> in <code>.env</code>, and start with <code>npm run dev</code> (<code>http://localhost:8080</code>).
+      </li>
+      <li>
+        <strong>Set up.</strong> Add a traffic source, add offers with <code>{clickid}</code> macros, create a campaign and copy its tracking URL into your traffic source.
+      </li>
+      <li>
+        <strong>Track.</strong> The network posts conversions back; adtrakr matches them to clicks, fires triggers, and you read the reports — no third-party tracker required.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="install" class="install">
+  <div class="container">
+    <div class="section-head">
+      <h2>One-line install</h2>
+      <p class="muted">Copy and run this on your server.</p>
+    </div>
+    <div class="install-panel">
+      <pre class="code-snippet" id="installCmd2">curl -fsSL https://raw.githubusercontent.com/ActiveDigitalTechnology/adtrakr/main/install.sh | bash</pre>
+      <button class="btn btn-primary copy-btn" data-target="#installCmd2">Copy command</button>
+      <p class="muted hint">The script clones <code>https://github.com/ActiveDigitalTechnology/adtrakr</code>, installs dependencies, and creates <code>.env</code>. Edit <code>.env</code>, then run <code>npm run dev</code> and open <code>http://localhost:8080</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>Self-hosted. Your data. Your rules.</h2>
+      <p>No monthly fee, no vendor lock-in, no build step. Four runtime dependencies and optional Kafka for scale.</p>
+    </div>
+    <div class="cta-links">
+      <a href="https://github.com/ActiveDigitalTechnology/adtrakr" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+      <a href="#install" class="btn btn-ghost">One-line install</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="/">adtrakr</a>
+    <p class="muted">Self-hosted affiliate tracking · Source: <a href="https://github.com/ActiveDigitalTechnology/adtrakr" target="_blank" rel="noopener">ActiveDigitalTechnology/adtrakr</a></p>
+  </div>
+</footer>
+
+<script src="/landing/js/main.js"></script>
+</body>
+</html>

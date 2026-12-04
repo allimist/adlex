@@ -1,11 +1,18 @@
-<%- include('../partials/head', { title }) %>
+<%- include('../partials/head', { title: 'Log in' }) %>
 <div class="login-card">
+  <img src="/favicon.svg" alt="" class="logo" width="32" height="32">
   <h1><%= appName %></h1>
+  <p class="tagline">Sign in to your self-hosted affiliate tracker.</p>
   <form method="post" action="/login" class="form">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-    <label>Email <input type="email" name="email" value="<%= email %>" required autofocus></label>
-    <label>Password <input type="password" name="password" required></label>
-    <button class="btn btn-primary">Log in</button>
+    <label>Email <input type="email" name="email" value="<%= email || '' %>" autocomplete="email" required autofocus></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn btn-primary" type="submit">Log in</button>
   </form>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <p class="flash flash-error" style="margin-top:14px"><%= error %></p>
+  <% } %>
+  <p class="muted" style="margin-top:16px;text-align:center">First admin is created from ADMIN_EMAIL / ADMIN_PASSWORD on startup.</p>
+  <p style="text-align:center;margin-top:14px"><a href="https://github.com/ActiveDigitalTechnology/adtrakr" target="_blank" rel="noopener">View on GitHub</a></p>
 </div>
 <%- include('../partials/foot') %>

@@ -1,6 +1,6 @@
 <header class="topbar">
   <a class="brand" href="/reports"><%= appName %></a>
-  <nav class="tabs">
+  <nav class="tabs" aria-label="Main navigation">
     <% for (const [href, label, role] of nav) { if (role && user.role !== role) continue; %>
       <a href="<%= href %>" class="<%= currentPath === href || currentPath.startsWith(href + '/') ? 'active' : '' %>"><%= label %></a>
     <% } %>

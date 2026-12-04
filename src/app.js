@@ -8,6 +8,7 @@ import { flashMiddleware } from './lib/http.js';
 import { csrfProtect } from './lib/csrf.js';
 import { attachUser, requireAuth, requireAdmin, requireWriteRole } from './middleware/auth.js';
 import { notFound, errorHandler } from './middleware/errors.js';
+import { securityHeaders } from './middleware/securityHeaders.js';
 import { DbSessionStore } from './services/sessionStore.js';
 import { publicRouter } from './routes/public.js';
 import { authRouter } from './routes/auth.js';
@@ -46,12 +47,16 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   if (config.trustProxy > 0) app.set('trust proxy', config.trustProxy);
+  app.use(securityHeaders);
   app.set('view engine', 'ejs');
+
   app.set('views', path.join(root, 'views'));
   app.set('query parser', 'simple');
   Object.assign(app.locals, helpers, { nav: NAV, baseUrl: config.baseUrl, appName: 'AdLex' });
 
   app.use(express.static(path.join(root, 'public'), { maxAge: config.isProd ? '1h' : 0 }));
+  // Public landing assets (served under /landing/... so `/` is handled by the route below).
+  app.use('/landing', express.static(path.join(root, 'landing')));
   app.use(express.urlencoded({ extended: false, limit: '256kb' }));
 
   // Public tracking endpoints: no session, no CSRF, must stay fast.
@@ -79,9 +84,15 @@ export function createApp() {
 
   app.use(authRouter);
 
+  // Public landing page: unauthenticated visitors see the marketing page;
+  // logged-in users are sent to the app dashboard.
+  app.get('/', (req, res) => {
+    if (req.user) return res.redirect('/reports');
+    res.sendFile(path.join(root, 'landing', 'index.html'));
+  });
+
   app.use(requireAuth);
   app.use(requireWriteRole);
-  app.get('/', (req, res) => res.redirect('/reports'));
   app.use('/reports', reportsRouter);
   app.use('/campaigns', campaignsRouter);
   app.use('/offers', offersRouter);

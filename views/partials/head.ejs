@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AdLex — a lightweight, self-hosted affiliate tracker. Campaigns, offers, postbacks, triggers and reports in one small Node.js app.">
+<meta name="theme-color" content="#111827">
 <title><%= typeof title !== 'undefined' && title ? title + ' · ' : '' %><%= appName %></title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <% if (user) { %><%- include('nav') %><% } %>
-<main class="container">
+<main class="container" id="content">
 <%- include('flash') %>

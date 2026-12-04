@@ -126,6 +126,22 @@ Two ids matter and AdLex never confuses them:
 
 ## Quick start
 
+### One-line install
+
+On any server with Node.js ≥ 22:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ActiveDigitalTechnology/adtrakr/main/install.sh | bash
+cd adtrakr
+# edit .env (ADMIN_EMAIL, ADMIN_PASSWORD, BASE_URL)
+npm run dev           # http://localhost:8080
+```
+
+The install script clones https://github.com/ActiveDigitalTechnology/adtrakr,
+installs dependencies and creates `.env` from `.env.example`. Full details: [install.sh](install.sh).
+
+### Manual install
+
 Requires Node.js 22 or newer.
 
 ```bash
@@ -134,7 +150,6 @@ npm install
 cp .env.example .env          # set ADMIN_EMAIL and ADMIN_PASSWORD
 npm run seed                  # optional demo data (run while the server is stopped)
 npm run dev                   # http://localhost:8080
-```
 
 Log in with the admin email and password from `.env`. The seed script prints a ready-to-use campaign URL; you can also drive traffic through it from the terminal:
 
@@ -412,6 +427,8 @@ Built-in `node:test`, no extra dependencies. Covers the query engine (Firestore 
 ```
 server.js                 entry: env, seed admin, event bus, listen, graceful shutdown
 worker.js                 Kafka consumer (BUS_DRIVER=kafka)
+install.sh                one-line install script (fetched by the curl one-liner)
+landing/                  public landing page (served at /, separate from the app)
 src/app.js                Express wiring: sessions, CSRF, roles, routes
 src/db/                   adapter contract, query engine, JSON store, Firestore stub
 src/bus/                  event bus: in-process batching or Kafka
